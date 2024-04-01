@@ -1,0 +1,1 @@
+* [Setup](https://github.com/Hunger-King/nextcloud.ios/wiki/Setup)
