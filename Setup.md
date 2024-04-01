@@ -77,32 +77,85 @@ docker compose up –build
 
 ### 來源
 
-<b style="font-weight:normal;" id="docs-internal-guid-d6db85e0-7fff-3a03-f977-200e14fb474a"><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:decimal;font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1"></li></ol><div dir="ltr" style="margin-left:0pt;" align="left">
+<b style="font-weight:normal;" id="docs-internal-guid-bfd405f2-7fff-b77d-c104-5444a282f41c"><div dir="ltr" style="margin-left:0pt;" align="left">
 來源 | https://github.com/nextcloud/ios
 -- | --
 分支(branch) | master
 提交(commit) | 9b5e1eae5748e26594f61563fc16045780d2b9f5
-提交日期 | 2023/12/04
-同步日期 | 2023/12/05
 版本 | 4.9.3
-版本日期 | 2023/12/04
-
+日期 | 2023/12/04
 </div></b>
+
+### 翻譯
+
+* 來源：
+* 「iOSClient/Supporting Files/en.lproj/Localizable.strings」
+* 「iOSClient/Supporting Files/zh-Hant-TW.lproj/Localizable.strings」
+* po檔案：
+* 「locales/en.po」
+* 「locales/zh_Hant.po」
+
+* 將「來源」轉換成「*.po」檔案：
+
+執行「專案目錄/python/toPo.py」
+
+正常會產生在「專案目錄/locales」底下
+
+檔案為 en.po 、 zh_Hant.po。
+
+* 將「*.po」覆蓋回「Localizable.strings」：
+
+執行「專案目錄/python/toStrings.py」
+
+正常會覆蓋掉en與zh-Hant-TW底下的Localizable.strings。
+
+注意：會直接覆蓋掉來源檔。
 
 ### Weblate 元件
 
-<b style="font-weight:normal;" id="docs-internal-guid-3f89e520-7fff-dcab-f843-92a0e91a867b"><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:decimal;font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1"></li></ol><div dir="ltr" style="margin-left:0pt;" align="left">
-組建名稱 | ios
+<b style="font-weight:normal;" id="docs-internal-guid-4edb799e-7fff-371f-953f-66ecf16b73e5"><div dir="ltr" style="margin-left:0pt;" align="left">
+組件名稱 | ios
 -- | --
-版本控制系統 | Git
-來源碼儲存庫 | git@dev.steps.tw:ru8tp6/nextcloud.ios.git
-儲存庫分支 | i18n
-翻譯檔案格式 | gettext PO 檔 (單語)
-翻譯檔案遮罩 | locales/*.po
-儲存庫推送URL | git@dev.steps.tw:ru8tp6/nextcloud.ios.git
-推送分支 | i18n
-單語的基底語言檔 | locales/en.po
-新翻譯的模板 |  
-語言篩選 | ^(en\|zh_Hant)$
-
+檔案格式 | gettext PO 檔 (單語)
+檔案遮罩 | locales/*.po
+單語言的基底語言檔 | locales/en.po
+語言篩選 | ^(zh_TW)$
 </div></b>
+
+### 建立Demo測試
+
+安裝Xcode 15.3
+```
+https://developer.apple.com/xcode/
+```
+
+下載Nextcloud iOS
+```
+git clone https://github.com/nextcloud/ios.git
+```
+
+開啟 Nextcloud iOS  專案
+```
+開啟 nextcloud.ios 專案目錄
+```
+
+清除Build Folder
+```
+選擇 product > Clean Build Folder… 進行建置目錄清除
+```
+
+設定並下在GoogleService-info
+```
+在Firebase developer console上設訂好專案後下載GoogleService-info.plist放進nextclodu.ios的專案目錄根目錄中
+```
+
+補安裝Carthage
+```
+如果因為缺乏Carthage framework因而無法進行編譯，可開啟terminal並在專案目中執行 carthage build –use-xcframeworks
+```
+
+設定模擬器目標並執行
+```
+Run/Debug 設定好目標模擬器
+執行專案後會將APP安裝於模擬器並開始執行
+```
